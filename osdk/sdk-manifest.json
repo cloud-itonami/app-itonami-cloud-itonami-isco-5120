@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isco-512-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsco5120",
+  "ontologySha256": "e270c9a3ecd4e904e46a272b8353b32a483d2d2474c6d8fbe5c17843549f3f22",
+  "ontologyMetadataSha256": "5fc8aaad9d747d5c7831e28b673e48db4ea3f52741abf1581132bd51b7a723d9",
+  "sdkTreeSha256": "f1e63fc7f27e47095aa761ff1d0e50cc627edf1892282fc0e0c1e0bfb3599225",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "6a6e18c98501b28b23702b6ab4032e2b08216686465aadd7abcb7212bb32ae51"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "c0431a58cbf27a9830d20ff874bc834061e958bceef28449b8e46270e2e333cf"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "c64d1e76e736888384d2c156308b97e6731a4f67a68c85e51b08b6fd40f9984b"
+    },
+    {
+      "path": "sdk/ontology/actions/calibratePrepRobot.ts",
+      "sha256": "7f56ad8a3310e420dd38ef7afb5fcc0ebaa6922ec5fe62fed39d90422002930e"
+    },
+    {
+      "path": "sdk/ontology/actions/fulfillOrderTicket.ts",
+      "sha256": "a25890255ace63ef448ea679a14f17e3e4522abf4ee06e562b2f472c8ae659a4"
+    },
+    {
+      "path": "sdk/ontology/actions/gateHighRiskAction.ts",
+      "sha256": "990ebac96777d214509d18c414806fecc08328b85a5d2f07190ccd00b0d66f10"
+    },
+    {
+      "path": "sdk/ontology/actions/logTemperatureEvent.ts",
+      "sha256": "8fe5bea45e161357ae3794c72f69284198d39176919ec97246fce9ae7dcf7ab3"
+    },
+    {
+      "path": "sdk/ontology/actions/reconcilePracticeLedger.ts",
+      "sha256": "ff5dbce107e5bc17c464a97ac49f41e45ac42c0911d02a14e4dc1d1afde20eca"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "bdd858d6e81b3b0c34d28518efe0b9bc86f8b927bc837a65aee7850293d78c27"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "a926adba9305970bddfda5dfaa9f8af890255f2a5c77bc348cbc718d3198d600"
+    },
+    {
+      "path": "sdk/ontology/objects/CulinaryActor.ts",
+      "sha256": "04d8a4fbf6e481ef95e02d3afb54d2ff485f26ac2f805d73467c1766beac1c90"
+    },
+    {
+      "path": "sdk/ontology/objects/CulinaryGovernor.ts",
+      "sha256": "2731f902c88adeba5c157a967ec3b3fa4578c828e53d716952e6bd24703b1a10"
+    },
+    {
+      "path": "sdk/ontology/objects/FoodSafetyRecord.ts",
+      "sha256": "258f63c1a67e3a77a916d349e247dc41e5d4ae577379f101bb590d96c5513da7"
+    },
+    {
+      "path": "sdk/ontology/objects/OrderTicket.ts",
+      "sha256": "d1d123ec51fcea05f86b2e7bf76e3ec6557609029fa44d8901ffcd7300cdc9b5"
+    },
+    {
+      "path": "sdk/ontology/objects/PracticeLedger.ts",
+      "sha256": "1f1bc04d2eb49d1f4ca04cfbef4575ee17b7ce538e7e89f7e58b6f4e8647312d"
+    },
+    {
+      "path": "sdk/ontology/objects/PrepSupportRobot.ts",
+      "sha256": "1c8a5a0da02e6a43c1b102a7ff4c342dcaa1cacd051a9b88c67e2b0045602c20"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
