@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isco-5120
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.culinarypracticeisco5120.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isco-5120")
+  (:iri-base "https://itonami.cloud/ns/culinary-practice-isco-5120#")
+
+  (class :culinary-practice-isco-5120/CulinaryActor
+    (:extends [:kotoba/Resource])
+    (:implements [:culinary-practice-isco-5120/DomainGovernedArtifact])
+    (:primary-key :culinary-practice-isco-5120/actorId)
+    (:required [:culinary-practice-isco-5120/actorId :culinary-practice-isco-5120/displayName :culinary-practice-isco-5120/iscoCode :culinary-practice-isco-5120/practiceLicense :culinary-practice-isco-5120/activeSince :culinary-practice-isco-5120/isCertified])
+    (:invariant "For every PrepSupportRobot action with riskLevel in [:high :safety-critical], there must exist a corresponding gate-high-risk-action audit e")
+    (:meaning "Enforces that no :high or :safety-critical action proceeds without explicit human sign-off recorded by the CulinaryGovernor."))
+
+  (class :culinary-practice-isco-5120/PrepSupportRobot
+    (:extends [:kotoba/Resource])
+    (:implements [:culinary-practice-isco-5120/DomainGovernedArtifact])
+    (:primary-key :culinary-practice-isco-5120/robotId)
+    (:required [:culinary-practice-isco-5120/robotId :culinary-practice-isco-5120/model :culinary-practice-isco-5120/firmwareVersion :culinary-practice-isco-5120/lastCalibration :culinary-practice-isco-5120/uptimeHours :culinary-practice-isco-5120/isOperational :culinary-practice-isco-5120/actorId])
+    (:invariant "No ActionType may target FoodSafetyRecord with a mutation operation; only log-temperature-event (append) is permitted.")
+    (:meaning "Guarantees that FoodSafetyRecord entries are append-only and cannot be modified or deleted after capture."))
+
+  (class :culinary-practice-isco-5120/CulinaryGovernor
+    (:extends [:kotoba/Resource])
+    (:implements [:culinary-practice-isco-5120/DomainGovernedArtifact])
+    (:primary-key :culinary-practice-isco-5120/governorId)
+    (:required [:culinary-practice-isco-5120/governorId :culinary-practice-isco-5120/policyVersion :culinary-practice-isco-5120/highRiskThreshold :culinary-practice-isco-5120/allergenSensitivity :culinary-practice-isco-5120/lastPolicyUpdate :culinary-practice-isco-5120/isEnforcing :culinary-practice-isco-5120/robotId])
+    (:invariant "The link proposesAction connects CulinaryActor to PrepSupportRobot for proposal only; actual dispatch requires traversal through governedByG")
+    (:meaning "Ensures the CulinaryActor never directly dispatches hardware commands to PrepSupportRobot; all dispatch flows through the CulinaryGovernor g"))
+
+  (class :culinary-practice-isco-5120/FoodSafetyRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:culinary-practice-isco-5120/DomainGovernedArtifact])
+    (:primary-key :culinary-practice-isco-5120/recordId)
+    (:required [:culinary-practice-isco-5120/recordId :culinary-practice-isco-5120/eventCategory :culinary-practice-isco-5120/measuredValue :culinary-practice-isco-5120/unitOfMeasure :culinary-practice-isco-5120/capturedAt :culinary-practice-isco-5120/isBreach :culinary-practice-isco-5120/robotId])
+    (:invariant "For each OrderTicket where isFulfilled = true, there exists exactly one summarizedInLedger link to a PracticeLedger whose fiscalPeriod match")
+    (:meaning "Maintains that every fulfilled OrderTicket is reflected in the PracticeLedger for its corresponding fiscal period."))
+
+  (class :culinary-practice-isco-5120/OrderTicket
+    (:extends [:kotoba/Resource])
+    (:implements [:culinary-practice-isco-5120/DomainGovernedArtifact])
+    (:primary-key :culinary-practice-isco-5120/ticketId)
+    (:required [:culinary-practice-isco-5120/ticketId :culinary-practice-isco-5120/customerName :culinary-practice-isco-5120/dishDescription :culinary-practice-isco-5120/allergenFlags :culinary-practice-isco-5120/placedAt :culinary-practice-isco-5120/estimatedMinutes :culinary-practice-isco-5120/isFulfilled :culinary-practice-isco-5120/actorId])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "Customer order lifecycle record managed by the actor and fulfilled by robot-assisted prep."))
+
+  (class :culinary-practice-isco-5120/PracticeLedger
+    (:extends [:kotoba/Resource])
+    (:implements [:culinary-practice-isco-5120/DomainGovernedArtifact])
+    (:primary-key :culinary-practice-isco-5120/ledgerId)
+    (:required [:culinary-practice-isco-5120/ledgerId :culinary-practice-isco-5120/fiscalPeriod :culinary-practice-isco-5120/grossRevenue :culinary-practice-isco-5120/robotMaintenanceCost :culinary-practice-isco-5120/orderCount :culinary-practice-isco-5120/isReconciled :culinary-practice-isco-5120/ticketId])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "Financial and operational summary for the independent culinary business."))
+
+  (relation :culinary-practice-isco-5120/governedByGovernor
+    (:from :culinary-practice-isco-5120/PrepSupportRobot)
+    (:to :culinary-practice-isco-5120/CulinaryGovernor)
+    (:foreign-key :culinary-practice-isco-5120/robotId))
+
+  (relation :culinary-practice-isco-5120/proposesAction
+    (:from :culinary-practice-isco-5120/CulinaryActor)
+    (:to :culinary-practice-isco-5120/PrepSupportRobot)
+    (:foreign-key :culinary-practice-isco-5120/actorId))
+
+  (relation :culinary-practice-isco-5120/loggedInRecord
+    (:from :culinary-practice-isco-5120/PrepSupportRobot)
+    (:to :culinary-practice-isco-5120/FoodSafetyRecord)
+    (:foreign-key :culinary-practice-isco-5120/robotId))
+
+  (relation :culinary-practice-isco-5120/fulfillsOrder
+    (:from :culinary-practice-isco-5120/CulinaryActor)
+    (:to :culinary-practice-isco-5120/OrderTicket)
+    (:foreign-key :culinary-practice-isco-5120/actorId))
+
+  (relation :culinary-practice-isco-5120/summarizedInLedger
+    (:from :culinary-practice-isco-5120/OrderTicket)
+    (:to :culinary-practice-isco-5120/PracticeLedger)
+    (:foreign-key :culinary-practice-isco-5120/ticketId))
+
+  (action :culinary-practice-isco-5120/gate-high-risk-action
+    (:target :culinary-practice-isco-5120/CulinaryGovernor)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Requires human sign-off before the governor permits a :high or :safety-critical robot action such as open-flame operation or allergen cross-contact handling."))
+
+  (action :culinary-practice-isco-5120/log-temperature-event
+    (:target :culinary-practice-isco-5120/FoodSafetyRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Appends a new temperature measurement to the food-safety audit ledger from the prep-support robot's telemetry stream."))
+
+  (action :culinary-practice-isco-5120/fulfill-order-ticket
+    (:target :culinary-practice-isco-5120/OrderTicket)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks an order ticket as fulfilled after the actor and robot have completed preparation and plating."))
+
+  (action :culinary-practice-isco-5120/calibrate-prep-robot
+    (:target :culinary-practice-isco-5120/PrepSupportRobot)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Triggers a sensor recalibration cycle on the prep-support robot and updates the lastCalibration timestamp."))
+
+  (action :culinary-practice-isco-5120/reconcile-practice-ledger
+    (:target :culinary-practice-isco-5120/PracticeLedger)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Runs the reconciliation process for a fiscal period, matching order counts and revenue against the audit ledger."))
+
+)
