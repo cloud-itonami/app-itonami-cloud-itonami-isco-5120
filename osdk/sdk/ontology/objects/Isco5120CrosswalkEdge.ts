@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { PrepSupportRobot } from './PrepSupportRobot.js';
+import type { Isco5120ConceptNode } from './Isco5120ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,39 +15,52 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace CulinaryGovernor {
+export namespace Isco5120CrosswalkEdge {
   export type PropertyKeys =
-    | 'allergenSensitivity'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'governorId'
-    | 'highRiskThreshold'
-    | 'isEnforcing'
-    | 'lastPolicyUpdate'
-    | 'policyVersion'
-    | 'robotId'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly governingRobot: $SingleLinkAccessor<PrepSupportRobot>;
+    readonly sourceConcept: $SingleLinkAccessor<Isco5120ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AllergenSensitivity'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly allergenSensitivity: $PropType['double'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CrosswalkEdgeId'
+     */
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -69,39 +82,33 @@ export namespace CulinaryGovernor {
     /**
      *   property status: active
      *
-     *   display name: 'GovernorId'
+     *   display name: 'MappingRelation'
      */
-    readonly governorId: $PropType['string'];
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'HighRiskThreshold'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly highRiskThreshold: $PropType['double'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsEnforcing'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly isEnforcing: $PropType['boolean'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastPolicyUpdate'
+     *   display name: 'TargetConceptCode'
      */
-    readonly lastPolicyUpdate: $PropType['timestamp'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PolicyVersion'
+     *   display name: 'TargetSchemeCode'
      */
-    readonly policyVersion: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'RobotId'
-     */
-    readonly robotId: $PropType['string'] | undefined;
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -117,35 +124,35 @@ export namespace CulinaryGovernor {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<CulinaryGovernor, CulinaryGovernor.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco5120CrosswalkEdge, Isco5120CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof CulinaryGovernor.Props = keyof CulinaryGovernor.Props,
-  > = $Osdk.Instance<CulinaryGovernor, OPTIONS, K>;
+    K extends keyof Isco5120CrosswalkEdge.Props = keyof Isco5120CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isco5120CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof CulinaryGovernor.Props = keyof CulinaryGovernor.Props,
+    K extends keyof Isco5120CrosswalkEdge.Props = keyof Isco5120CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface CulinaryGovernor extends $ObjectTypeDefinition {
+export interface Isco5120CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'CulinaryGovernor';
-  primaryKeyApiName: 'governorId';
+  apiName: 'Isco5120CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: CulinaryGovernor.ObjectSet;
-    props: CulinaryGovernor.Props;
-    linksType: CulinaryGovernor.Links;
-    strictProps: CulinaryGovernor.StrictProps;
-    requiredProps: 'governorId';
-    apiName: 'CulinaryGovernor';
-    description: 'Independent governance layer that gates robot actions; never dispatches hardware itself.';
-    displayName: 'Culinary Governor';
+    objectSet: Isco5120CrosswalkEdge.ObjectSet;
+    props: Isco5120CrosswalkEdge.Props;
+    linksType: Isco5120CrosswalkEdge.Links;
+    strictProps: Isco5120CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isco5120CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISCO-5120 concepts to external registries.';
+    displayName: 'ISCO-5120 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -153,30 +160,42 @@ export interface CulinaryGovernor extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      governingRobot: $ObjectMetadata.Link<PrepSupportRobot, false>;
+      sourceConcept: $ObjectMetadata.Link<Isco5120ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'governorId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AllergenSensitivity'
+       *   display name: 'CanonicalTargetId'
        */
-      allergenSensitivity: $PropertyDef<'double', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CrosswalkEdgeId'
+       */
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -198,39 +217,33 @@ export interface CulinaryGovernor extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'GovernorId'
+       *   display name: 'MappingRelation'
        */
-      governorId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'HighRiskThreshold'
+       *   display name: 'OntologyVerificationState'
        */
-      highRiskThreshold: $PropertyDef<'double', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsEnforcing'
+       *   display name: 'RepositoryAnchorId'
        */
-      isEnforcing: $PropertyDef<'boolean', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastPolicyUpdate'
+       *   display name: 'TargetConceptCode'
        */
-      lastPolicyUpdate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PolicyVersion'
+       *   display name: 'TargetSchemeCode'
        */
-      policyVersion: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'RobotId'
-       */
-      robotId: $PropertyDef<'string', 'nullable', 'single'>;
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -244,21 +257,21 @@ export interface CulinaryGovernor extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.CulinaryGovernor';
+    rid: 'ri.Isco5120CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'governorId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const CulinaryGovernor = {
+export const Isco5120CrosswalkEdge = {
   type: 'object',
-  apiName: 'CulinaryGovernor',
+  apiName: 'Isco5120CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'governorId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.CulinaryGovernor',
+    rid: 'ri.Isco5120CrosswalkEdge',
   },
-} satisfies CulinaryGovernor & { internalDoNotUseMetadata: { rid: string } } as CulinaryGovernor;
+} satisfies Isco5120CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isco5120CrosswalkEdge;

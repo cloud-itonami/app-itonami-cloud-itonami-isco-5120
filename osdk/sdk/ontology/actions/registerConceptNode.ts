@@ -8,14 +8,32 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace gateHighRiskAction {
+export namespace registerConceptNode {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    allergenSensitivity: {
-      displayName: 'AllergenSensitivity';
+    canonicalLabel: {
+      displayName: 'CanonicalLabel';
       multiplicity: false;
       nullable: false;
-      type: 'double';
+      type: 'string';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    classificationCode: {
+      displayName: 'ClassificationCode';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    conceptNodeId: {
+      displayName: 'ConceptNodeId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -41,38 +59,32 @@ export namespace gateHighRiskAction {
       nullable: false;
       type: 'string';
     };
-    governorId: {
-      displayName: 'GovernorId';
+    hierarchyDepth: {
+      displayName: 'HierarchyDepth';
       multiplicity: false;
       nullable: false;
-      type: 'string';
+      type: 'integer';
     };
-    highRiskThreshold: {
-      displayName: 'HighRiskThreshold';
-      multiplicity: false;
-      nullable: false;
-      type: 'double';
-    };
-    isEnforcing: {
-      displayName: 'IsEnforcing';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
-    };
-    lastPolicyUpdate: {
-      displayName: 'LastPolicyUpdate';
-      multiplicity: false;
-      nullable: true;
-      type: 'timestamp';
-    };
-    policyVersion: {
-      displayName: 'PolicyVersion';
-      multiplicity: false;
-      nullable: false;
       type: 'string';
     };
-    robotId: {
-      displayName: 'RobotId';
+    parentConceptCode: {
+      displayName: 'ParentConceptCode';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    schemeEntryId: {
+      displayName: 'SchemeEntryId';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -92,10 +104,16 @@ export namespace gateHighRiskAction {
   };
 
   /**
-   * Requires human sign-off before the governor permits a :high or :safety-critical robot action such as open-flame operation or allergen cross-contact handling.
+   * Deterministically register a ISCO-5120 concept node from the official codebook.
    */
   export interface Params {
-    readonly allergenSensitivity: ActionParam.PrimitiveType<'double'>;
+    readonly canonicalLabel: ActionParam.PrimitiveType<'string'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly classificationCode: ActionParam.PrimitiveType<'string'>;
+
+    readonly conceptNodeId: ActionParam.PrimitiveType<'string'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -105,17 +123,15 @@ export namespace gateHighRiskAction {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly governorId: ActionParam.PrimitiveType<'string'>;
+    readonly hierarchyDepth: ActionParam.PrimitiveType<'integer'>;
 
-    readonly highRiskThreshold: ActionParam.PrimitiveType<'double'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly isEnforcing?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly parentConceptCode?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly lastPolicyUpdate?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly policyVersion: ActionParam.PrimitiveType<'string'>;
-
-    readonly robotId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly schemeEntryId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,69 +141,71 @@ export namespace gateHighRiskAction {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Requires human sign-off before the governor permits a :high or :safety-critical robot action such as open-flame operation or allergen cross-contact handling.
+     * Deterministically register a ISCO-5120 concept node from the official codebook.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: gateHighRiskAction.Params,
+      args: registerConceptNode.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<gateHighRiskAction.Params>,
+      args: ReadonlyArray<registerConceptNode.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Requires human sign-off before the governor permits a :high or :safety-critical robot action such as open-flame operation or allergen cross-contact handling.
+ * Deterministically register a ISCO-5120 concept node from the official codebook.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"double">} allergenSensitivity
+ * @param {ActionParam.PrimitiveType<"string">} canonicalLabel
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} classificationCode
+ * @param {ActionParam.PrimitiveType<"string">} conceptNodeId
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} governorId
- * @param {ActionParam.PrimitiveType<"double">} highRiskThreshold
- * @param {ActionParam.PrimitiveType<"boolean">} [isEnforcing]
- * @param {ActionParam.PrimitiveType<"timestamp">} [lastPolicyUpdate]
- * @param {ActionParam.PrimitiveType<"string">} policyVersion
- * @param {ActionParam.PrimitiveType<"string">} [robotId]
+ * @param {ActionParam.PrimitiveType<"integer">} hierarchyDepth
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [parentConceptCode]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} [schemeEntryId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
-export interface gateHighRiskAction extends ActionDefinition<gateHighRiskAction.Signatures> {
+export interface registerConceptNode extends ActionDefinition<registerConceptNode.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'gateHighRiskAction';
-    description: 'Requires human sign-off before the governor permits a :high or :safety-critical robot action such as open-flame operation or allergen cross-contact handling.';
-    displayName: 'Gate High-Risk Action';
+    apiName: 'registerConceptNode';
+    description: 'Deterministically register a ISCO-5120 concept node from the official codebook.';
+    displayName: 'Register Concept Node';
     modifiedEntities: {
-      CulinaryGovernor: {
+      Isco5120ConceptNode: {
         created: true;
         modified: false;
       };
     };
-    parameters: gateHighRiskAction.ParamsDefinition;
-    rid: 'ri.action.gate-high-risk-action';
+    parameters: registerConceptNode.ParamsDefinition;
+    rid: 'ri.action.register-concept-node';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'gate-high-risk-action';
+    unsanitizedApiName: 'register-concept-node';
 
-    signatures: gateHighRiskAction.Signatures;
+    signatures: registerConceptNode.Signatures;
   };
-  apiName: 'gateHighRiskAction';
+  apiName: 'registerConceptNode';
   type: 'action';
-  unsanitizedApiName: 'gate-high-risk-action';
+  unsanitizedApiName: 'register-concept-node';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const gateHighRiskAction: gateHighRiskAction = {
-  apiName: 'gateHighRiskAction',
+export const registerConceptNode: registerConceptNode = {
+  apiName: 'registerConceptNode',
   type: 'action',
-  unsanitizedApiName: 'gate-high-risk-action',
+  unsanitizedApiName: 'register-concept-node',
   osdkMetadata: $osdkMetadata,
 };
